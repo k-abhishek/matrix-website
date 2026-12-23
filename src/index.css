@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Matrix Design Tokens (Single Source of Truth)
+   ========================================================================== */
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --mist: #f3f4f6;
+  --gray: #55585f;
+  --line: #dcdee3;
+  --amber: #ffb000;
+
+  /* Dark editorial band tokens */
+  --dark-surface: #000000;
+  --dark-ink: #ffffff;
+  --dark-muted: #b9bcc4;
+  --dark-subtle: #c6c8ce;
+  --dark-border: #2a2c31;
+  --dark-rule: #44464d;
+  --dark-stream: #3a3d45;
+
+  /* Focus */
+  --focus-ring: #2563eb;
+}
+
+html.dark {
+  --ink: #fafafa;
+  --paper: #09090b;
+  --mist: #141418;
+  --gray: #a1a1aa;
+  --line: #27272a;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font: 18px/1.55 "Source Sans 3", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* SVG data streams animation */
+.streams path {
+  fill: none;
+  stroke: var(--dark-stream);
+  stroke-width: 1;
+  stroke-dasharray: 5 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .streams path {
+    animation: flow 2.4s linear infinite;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Approval timeline rail & step markers */
+.flow-list::before,
+#rail {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 24px;
+  width: 2px;
+  background: var(--line);
+}
+
+#rail {
+  background: var(--ink);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.flow-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ink);
+  z-index: 1;
+}
+
+.flow-step.gate::before {
+  background: var(--amber);
+}
+
+.done .flow-step.gate::before {
+  background: var(--ink);
+}
